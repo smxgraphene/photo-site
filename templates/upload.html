@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>上传照片</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>上传照片</h1>
+    <a class="btn" href="/">返回主页</a>
+  </header>
+
+  <main class="form-wrap">
+    <form action="/upload" method="post" enctype="multipart/form-data">
+      <label>选择图片（JPG/PNG/GIF/WebP）：</label>
+      <input type="file" name="file" accept="image/*" required />
+
+      <label>给这张照片写一段话：</label>
+      <textarea name="caption" rows="5" placeholder="想说的话..." required></textarea>
+
+      <button type="submit" class="btn">提交</button>
+    </form>
+  </main>
+</body>
+</html>

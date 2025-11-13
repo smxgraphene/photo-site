@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Photo Notes</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Photo Notes</h1>
+    <a class="btn" href="/upload">上传照片</a>
+  </header>
+
+  <main class="grid">
+    {% for p in photos %}
+      <div class="card" data-caption="{{ p.caption | e }}">
+        <img src="/static/uploads/{{ p.filename }}" alt="photo" loading="lazy" />
+      </div>
+    {% endfor %}
+    {% if photos|length == 0 %}
+      <p>还没有内容，去<a href="/upload">上传</a>第一张照片吧！</p>
+    {% endif %}
+  </main>
+
+  <!-- 模态框 -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="closeBtn" class="close">×</button>
+      <p id="captionText"></p>
+    </div>
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll('.card');
+    const modal = document.getElementById('modal');
+    const captionText = document.getElementById('captionText');
+    const closeBtn = document.getElementById('closeBtn');
+
+    cards.forEach(c => {
+      c.addEventListener('click', () => {
+        captionText.textContent = c.dataset.caption || '';
+        modal.classList.remove('hidden');
+      });
+    });
+
+    closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>
